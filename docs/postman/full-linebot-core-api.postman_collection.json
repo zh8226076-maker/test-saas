@@ -1,0 +1,392 @@
+{
+  "info": {
+    "name": "Full Linebot Core API（完整 API）",
+    "_postman_id": "b1e70cf8-a20f-4b14-a754-e8fd8af66ea1",
+    "description": "Auto-generated from routes/api.php（依 routes/api.php 自動產生）",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://tameka-unmaddened-heidi.ngrok-free.dev/linebot" },
+    { "key": "token", "value": "" },
+    { "key": "channel", "value": "line_demo_01" },
+    { "key": "lineUserId", "value": "Udemo001" },
+    { "key": "channelId", "value": "line_demo_01" },
+    { "key": "id", "value": "1" },
+    { "key": "memberId", "value": "1" },
+    { "key": "bookingId", "value": "1" },
+    { "key": "key", "value": "card_tier" }
+  ],
+  "item": [
+    {
+      "name": "Base（基礎）",
+      "item": [
+        {
+          "name": "GET /api/user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/user"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upload（上傳）",
+      "item": [
+        {
+          "name": "POST /api/backend/upload",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/backend/upload"
+          }
+        },
+        {
+          "name": "POST /api/backend/upload/imagemap",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/backend/upload/imagemap"
+          }
+        },
+        {
+          "name": "GET /api/backend/upload/file/:path",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/backend/upload/file/{{path}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gateway（閘道）",
+      "item": [
+        {
+          "name": "POST /api/line/webhook/:channel",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/line/webhook/{{channel}}"
+          }
+        },
+        {
+          "name": "POST /api/telegram/webhook/:channel",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/telegram/webhook/{{channel}}"
+          }
+        },
+        {
+          "name": "GET /api/facebook/webhook",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/facebook/webhook"
+          }
+        },
+        {
+          "name": "POST /api/facebook/webhook",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/facebook/webhook"
+          }
+        },
+        {
+          "name": "GET /api/instagram/webhook",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/instagram/webhook"
+          }
+        },
+        {
+          "name": "POST /api/instagram/webhook",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/instagram/webhook"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Backend - Public Auth & External（後台公開驗證與外部接口）",
+      "item": [
+        {
+          "name": "POST /api/backend/auth/login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"agent@demo.local\",\n  \"password\": \"agent12345\"\n}"
+            },
+            "url": "{{baseUrl}}/api/backend/auth/login"
+          }
+        },
+        {
+          "name": "POST /api/backend/auth/verify-user",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/api/backend/auth/verify-user"
+          }
+        },
+        {
+          "name": "POST /api/backend/auth/verification-notification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/backend/auth/verification-notification"
+          }
+        },
+        {
+          "name": "POST /api/backend/qrcode/scan-qrcode",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/api/backend/qrcode/scan-qrcode"
+          }
+        },
+        {
+          "name": "POST /api/backend/broadcast/external",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/api/backend/broadcast/external"
+          }
+        },
+        {
+          "name": "GET /api/backend/members/:lineUserId/detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/backend/members/{{lineUserId}}/detail"
+          }
+        },
+        {
+          "name": "GET /api/backend/members/:lineUserId/profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/backend/members/{{lineUserId}}/profile"
+          }
+        },
+        {
+          "name": "PUT /api/backend/members/:lineUserId/update-card-tier",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/api/backend/members/{{lineUserId}}/update-card-tier"
+          }
+        },
+        {
+          "name": "GET /api/backend/channels/list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/backend/channels/list"
+          }
+        },
+        {
+          "name": "GET /api/backend/channels/:channelId/detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/backend/channels/{{channelId}}/detail"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Backend - Auth Required（後台需登入）",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Auth（驗證）",
+          "item": [
+            {
+              "name": "GET /api/backend/auth/user",
+              "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/auth/user" }
+            },
+            {
+              "name": "GET /api/backend/auth/permissions",
+              "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/auth/permissions" }
+            }
+          ]
+        },
+        {
+          "name": "Admin - Users & Roles（總控：帳號與角色）",
+          "item": [
+            { "name": "GET /api/backend/users", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/users" } },
+            { "name": "POST /api/backend/users", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/users" } },
+            { "name": "GET /api/backend/users/:id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/users/{{id}}" } },
+            { "name": "PUT /api/backend/users/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/users/{{id}}" } },
+            { "name": "DELETE /api/backend/users/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/users/{{id}}" } },
+            { "name": "POST /api/backend/users/options", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/users/options" } },
+            { "name": "DELETE /api/backend/users/:id/revoke", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/users/{{id}}/revoke" } },
+
+            { "name": "GET /api/backend/roles", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/roles" } },
+            { "name": "POST /api/backend/roles", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/roles" } },
+            { "name": "GET /api/backend/roles/:id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/roles/{{id}}" } },
+            { "name": "PUT /api/backend/roles/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/roles/{{id}}" } },
+            { "name": "DELETE /api/backend/roles/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/roles/{{id}}" } },
+            { "name": "POST /api/backend/roles/options", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/roles/options" } }
+          ]
+        },
+        {
+          "name": "Tenancy（租戶）",
+          "item": [
+            { "name": "GET /api/backend/analysis/bot", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/analysis/bot" } },
+            { "name": "GET /api/backend/analysis/messages", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/analysis/messages" } },
+
+            { "name": "GET /api/backend/connection-settings", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/connection-settings" } },
+            { "name": "POST /api/backend/connection-settings", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/connection-settings" } },
+
+            { "name": "GET /api/backend/channels", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/channels" } },
+            { "name": "POST /api/backend/channels", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/channels" } },
+            { "name": "GET /api/backend/channels/:id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/channels/{{id}}" } },
+            { "name": "PUT /api/backend/channels/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/channels/{{id}}" } },
+            { "name": "DELETE /api/backend/channels/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/channels/{{id}}" } },
+            { "name": "POST /api/backend/channels/options", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/channels/options" } },
+            { "name": "POST /api/backend/channels/authorize", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/channels/authorize" } },
+            { "name": "PUT /api/backend/channels/:id/status", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/channels/{{id}}/status" } },
+            { "name": "POST /api/backend/channels/:id/sync-members", "request": { "method": "POST", "url": "{{baseUrl}}/api/backend/channels/{{id}}/sync-members" } },
+
+            { "name": "GET /api/backend/chats", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/chats" } },
+            { "name": "GET /api/backend/chats/find-member-id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/chats/find-member-id" } },
+            { "name": "GET /api/backend/chats/:memberId", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/chats/{{memberId}}" } },
+            { "name": "POST /api/backend/chats", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/chats" } },
+            { "name": "DELETE /api/backend/chats/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/chats/{{id}}" } },
+
+            { "name": "GET /api/backend/templates", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/templates" } },
+            { "name": "POST /api/backend/templates", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/templates" } },
+            { "name": "GET /api/backend/templates/:id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/templates/{{id}}" } },
+            { "name": "PUT /api/backend/templates/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/templates/{{id}}" } },
+            { "name": "DELETE /api/backend/templates/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/templates/{{id}}" } },
+
+            { "name": "GET /api/backend/broadcast", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/broadcast" } },
+            { "name": "POST /api/backend/broadcast", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/broadcast" } },
+            { "name": "GET /api/backend/broadcast/:id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/broadcast/{{id}}" } },
+            { "name": "PUT /api/backend/broadcast/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/broadcast/{{id}}" } },
+            { "name": "DELETE /api/backend/broadcast/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/broadcast/{{id}}" } },
+            { "name": "POST /api/backend/broadcast/import", "request": { "method": "POST", "url": "{{baseUrl}}/api/backend/broadcast/import" } },
+            { "name": "POST /api/backend/broadcast/reference-table", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/broadcast/reference-table" } },
+
+            { "name": "GET /api/backend/members", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/members" } },
+            { "name": "GET /api/backend/members/:id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/members/{{id}}" } },
+            { "name": "PUT /api/backend/members/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/members/{{id}}" } },
+            { "name": "DELETE /api/backend/members/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/members/{{id}}" } },
+            { "name": "POST /api/backend/members/options", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/members/options" } },
+            { "name": "POST /api/backend/members/export", "request": { "method": "POST", "url": "{{baseUrl}}/api/backend/members/export" } },
+            { "name": "POST /api/backend/members/import", "request": { "method": "POST", "url": "{{baseUrl}}/api/backend/members/import" } },
+            { "name": "PUT /api/backend/members/:id/metas/:key", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/members/{{id}}/metas/{{key}}" } },
+            { "name": "DELETE /api/backend/members/:id/metas/:key", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/members/{{id}}/metas/{{key}}" } },
+            { "name": "GET /api/backend/members/options/card-types", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/members/options/card-types" } },
+
+            { "name": "GET /api/backend/menus", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/menus" } },
+            { "name": "POST /api/backend/menus", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/menus" } },
+            { "name": "GET /api/backend/menus/:id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/menus/{{id}}" } },
+            { "name": "PUT /api/backend/menus/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/menus/{{id}}" } },
+            { "name": "DELETE /api/backend/menus/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/menus/{{id}}" } },
+            { "name": "POST /api/backend/menus/options", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/menus/options" } },
+            { "name": "POST /api/backend/menus/:id/pause", "request": { "method": "POST", "url": "{{baseUrl}}/api/backend/menus/{{id}}/pause" } },
+            { "name": "POST /api/backend/menus/:id/assign", "request": { "method": "POST", "url": "{{baseUrl}}/api/backend/menus/{{id}}/assign" } },
+            { "name": "POST /api/backend/menus/:id/unassign", "request": { "method": "POST", "url": "{{baseUrl}}/api/backend/menus/{{id}}/unassign" } },
+
+            { "name": "GET /api/backend/auto-replies", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/auto-replies" } },
+            { "name": "POST /api/backend/auto-replies", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/auto-replies" } },
+            { "name": "GET /api/backend/auto-replies/:id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/auto-replies/{{id}}" } },
+            { "name": "PUT /api/backend/auto-replies/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/auto-replies/{{id}}" } },
+            { "name": "DELETE /api/backend/auto-replies/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/auto-replies/{{id}}" } },
+            { "name": "POST /api/backend/auto-replies/:id/status", "request": { "method": "POST", "url": "{{baseUrl}}/api/backend/auto-replies/{{id}}/status" } },
+
+            { "name": "GET /api/backend/team-users", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/team-users" } },
+            { "name": "POST /api/backend/team-users", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/team-users" } },
+            { "name": "GET /api/backend/team-users/:id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/team-users/{{id}}" } },
+            { "name": "PUT /api/backend/team-users/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/team-users/{{id}}" } },
+            { "name": "DELETE /api/backend/team-users/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/team-users/{{id}}" } },
+
+            { "name": "GET /api/backend/team-groups", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/team-groups" } },
+            { "name": "POST /api/backend/team-groups", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/team-groups" } },
+            { "name": "GET /api/backend/team-groups/:id", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/team-groups/{{id}}" } },
+            { "name": "PUT /api/backend/team-groups/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/team-groups/{{id}}" } },
+            { "name": "DELETE /api/backend/team-groups/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/team-groups/{{id}}" } },
+            { "name": "POST /api/backend/team-groups/options", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/team-groups/options" } },
+
+            { "name": "GET /api/backend/tags", "request": { "method": "GET", "url": "{{baseUrl}}/api/backend/tags" } },
+            { "name": "DELETE /api/backend/tags/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/backend/tags/{{id}}" } },
+            { "name": "POST /api/backend/tags/options", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/tags/options" } },
+            { "name": "POST /api/backend/tags/attach", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/tags/attach" } },
+            { "name": "POST /api/backend/tags/detach", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/backend/tags/detach" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Frontend（前台）",
+      "item": [
+        {
+          "name": "Frontend - Auth Required（前台需登入）",
+          "auth": {
+            "type": "bearer",
+            "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+          },
+          "item": [
+            { "name": "完成會員開卡｜POST /api/frontend/member/apply", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/frontend/member/apply" } },
+            { "name": "會員開卡狀態｜GET /api/frontend/member/apply-status", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/member/apply-status" } },
+            { "name": "開通卡片-驗證卡號｜POST /api/frontend/member/varify-activate-card", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/frontend/member/varify-activate-card" } },
+            { "name": "開通卡片-完成開卡｜POST /api/frontend/member/activate-card", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/frontend/member/activate-card" } },
+            { "name": "消費模式查詢｜GET /api/frontend/member/consumption", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/member/consumption" } },
+            { "name": "贈禮列表｜GET /api/frontend/member/gifts", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/member/gifts" } },
+            { "name": "酒櫃寄存資料｜GET /api/frontend/member/wine-storage", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/member/wine-storage" } },
+            { "name": "好友關係圖/推薦會員列表｜GET /api/frontend/member/referrals", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/member/referrals" } },
+            { "name": "會員分享 Token｜GET /api/frontend/member/share-token", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/member/share-token" } },
+            { "name": "回饋歷程｜GET /api/frontend/member/rebate-history", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/member/rebate-history" } },
+
+            { "name": "訂位首頁｜GET /api/frontend/booking/process", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/booking/process" } },
+            { "name": "取得月曆資料｜GET /api/frontend/booking/process/calendar", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/booking/process/calendar" } },
+            { "name": "取得單日詳細資訊｜GET /api/frontend/booking/process/date-detail", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/booking/process/date-detail" } },
+            { "name": "取得可用時段｜GET /api/frontend/booking/process/time-slots", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/booking/process/time-slots" } },
+            { "name": "取得可用包廂｜GET /api/frontend/booking/process/tables", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/booking/process/tables" } },
+            { "name": "檢查電腦選位是否可啟用｜POST /api/frontend/booking/process/check-auto-select-enabled", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/frontend/booking/process/check-auto-select-enabled" } },
+            { "name": "驗證包廂選擇｜POST /api/frontend/booking/process/validate-tables", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/frontend/booking/process/validate-tables" } },
+            { "name": "確認訂位｜POST /api/frontend/booking/process/confirm", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/frontend/booking/process/confirm" } },
+
+            { "name": "取得訂位列表｜GET /api/frontend/booking", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/booking" } },
+            { "name": "取得訂位詳情｜GET /api/frontend/booking/:bookingId", "request": { "method": "GET", "url": "{{baseUrl}}/api/frontend/booking/{{bookingId}}" } },
+            { "name": "修改訂位｜PUT /api/frontend/booking/:bookingId", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/frontend/booking/{{bookingId}}" } },
+            { "name": "取消訂位｜DELETE /api/frontend/booking/:bookingId", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/frontend/booking/{{bookingId}}" } },
+
+            { "name": "非會員訂位送單｜POST /api/frontend/booking/guest", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"line_user_id\": \"U0000000000000000000000000000000\",\n  \"name\": \"王小明\",\n  \"phone\": \"0912345678\",\n  \"birthday\": \"1990-01-15\",\n  \"booking_date\": \"2026-05-01\",\n  \"booking_time\": \"18:00\",\n  \"party_size\": 2\n}" }, "url": "{{baseUrl}}/api/frontend/booking/guest" } }
+          ]
+        },
+        {
+          "name": "Frontend Auth（前台驗證）",
+          "item": [
+            {
+              "name": "LIFF ID Token 驗證｜ANY /api/frontend/auth/token",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": "{{baseUrl}}/api/frontend/auth/token"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

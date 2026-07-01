@@ -1,0 +1,16 @@
+// bootstrap
+@import './assets/scss/bootstrap-vue.scss';
+
+// tailwindcss
+@import './assets/scss/tailwindcss.scss';
+
+a {
+  text-decoration: none !important;
+}
+
+/* 在你的 CSS 文件中添加 */
+@media (min-width: 1024px) {
+  .h-screen-safe {
+    height: 100vh; /* 回退到標準的 100vh 高度 */
+  }
+}

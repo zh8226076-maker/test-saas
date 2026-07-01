@@ -1,0 +1,50 @@
+//  ================================================================================================
+//  ? TIP:  It is recommended to use this file for overriding bootstrap variables.
+//  ================================================================================================
+
+//  ------------------------------
+//    Navbar
+//  ------------------------------
+// $navbar-height: 10.45rem !default;
+
+ul {
+  &.navigation-main {
+    padding-bottom: 4.75rem !important;
+  }
+}
+
+// 主題模式
+$themes: (
+  body-bg: #f8f8f8,
+  body-color: #6e6b7b,
+  theme: #0091f6,
+  theme_2: #80b3ff,
+  // Color
+  green: #28c76f,
+  blue: #00cfe8,
+  orange: #ff9f43,
+  red: #ea5455,
+);
+
+// 主題方選
+@function themed-color($key) {
+  @return map-get($themes, $key);
+}
+
+// body 底色 預設: f8f8f8
+$body-bg: themed-color(body-bg) !default;
+// body 文字 預設: 6e6b7b
+$body-color: themed-color(body-color) !default;
+// Color system
+$purple: themed-color(theme) !default; //$primary
+$green: themed-color(green) !default; //$success
+$blue: themed-color(blue) !default; //$info
+$orange: themed-color(orange) !default; //$warning
+$red: themed-color(red) !default; //$danger
+
+// 暗色
+$theme-dark-body-bg: themed-color(theme-dark-body-bg) !default;
+$theme-dark-card-bg: themed-color(theme-dark-body-bg-2) !default;
+$theme-dark-input-bg: themed-color(theme-dark-body-bg-2) !default;
+$theme-dark-table-bg: themed-color(theme-dark-body-bg-2) !default;
+$theme-dark-table-row-bg: themed-color(theme-dark-body-bg-2) !default;

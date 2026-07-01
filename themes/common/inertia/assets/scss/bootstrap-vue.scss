@@ -1,0 +1,49 @@
+// Import Bootstrap and BootstrapVue CSS files (order is important)
+@import 'node_modules/bootstrap/scss/bootstrap.scss';
+@import 'node_modules/bootstrap-vue/src/index.scss';
+@import 'node_modules/bootstrap-vue/src/icons.scss';
+
+// Basic Nav Tabs
+.nav-tabs {
+  position: relative;
+  border-bottom-color: transparent;
+
+  // Basic nav item
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    color: $body-color;
+    border: none;
+    min-width: auto;
+    font-weight: 450;
+    padding: 0.61rem 1.2rem;
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+
+    &:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(30deg, rgba($primary, 1), rgba($primary, 0.5)) !important;
+      transition: transform 0.3s;
+      transform: translate3d(0, 150%, 0);
+    }
+
+    &.active {
+      position: relative;
+      color: $primary;
+      background-color: transparent;
+
+      &:after {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+  }
+}
